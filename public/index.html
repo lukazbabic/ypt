@@ -35,6 +35,17 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 .focus-box:hover span{color:#141310 !important}
 .ev-box{transition:background-color .25s ease,color .25s ease;cursor:default}
 .ev-box:hover{background-color:#2D6A4F;color:#F3EFE6}
+.site-nav{justify-content:flex-start}
+.nav-links{margin-left:auto}
+@media (max-width:760px){
+.site-nav{justify-content:space-between;row-gap:20px}
+.nav-links{order:3;width:100%;margin-left:0;gap:24px}
+.nav-cta{order:2}
+}
+@media (max-width:380px){
+.site-nav{padding-left:20px !important;padding-right:20px !important;column-gap:12px}
+.nav-cta{padding-left:12px;padding-right:12px}
+}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}}
 </style>
 </head>
@@ -42,14 +53,14 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 <div style="background: #0E0D0B; color: #F3EFE6; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
 <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 3; border-bottom: 1px solid rgba(243,239,230,0.18)">
-<nav style="padding: 22px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">
+<nav class="site-nav" style="padding: 22px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">
 <a href="#top" aria-label="Yellow Pigment Therapeutics, home" style="color: #F3EFE6; font-family: Archivo, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.16em; display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="56" height="44" viewBox="0 0 56 44" fill="none"><polygon points="12,22 6.3,12.5 17.7,12.5" fill="#2D6A4F"></polygon><polygon points="12,22 17.7,12.5 23.0,22.0" fill="#2D6A4F" opacity="0.72"></polygon><polygon points="12,22 23.0,22.0 17.7,31.5" fill="#2D6A4F" opacity="0.45"></polygon><polygon points="12,22 17.7,31.5 6.3,31.5" fill="#2D6A4F" opacity="0.28"></polygon><polygon points="12,22 6.3,31.5 1.0,22.0" fill="#2D6A4F" opacity="0.18"></polygon><polygon points="12,22 1.0,22.0 6.3,12.5" fill="#2D6A4F" opacity="0.55"></polygon><polygon points="44,22 38.3,12.5 49.7,12.5" fill="#C49B1E"></polygon><polygon points="44,22 49.7,12.5 55.0,22.0" fill="#C49B1E" opacity="0.72"></polygon><polygon points="44,22 55.0,22.0 49.7,31.5" fill="#C49B1E" opacity="0.45"></polygon><polygon points="44,22 49.7,31.5 38.3,31.5" fill="#C49B1E" opacity="0.28"></polygon><polygon points="44,22 38.3,31.5 33.0,22.0" fill="#C49B1E" opacity="0.18"></polygon><polygon points="44,22 33.0,22.0 38.3,12.5" fill="#C49B1E" opacity="0.55"></polygon></svg><span style="display: inline-flex; align-items: baseline; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: 0.08em"><span style="font-size: 22px; font-weight: 800; line-height: 1">YP</span><span style="font-size: 22px; font-weight: 800; line-height: 1; color: #C49B1E">T</span></span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <a href="#mission" style="color: #CFC9BC"><span style="color: #E8B230">01</span> Mission</a>
 <a href="#science" style="color: #CFC9BC"><span style="color: #E8B230">02</span> Science</a>
 <a href="#platform" style="color: #CFC9BC"><span style="color: #E8B230">03</span> Platform</a>
-<a href="/investors/" style="color: #0E0D0B; background: #E8B230; padding: 10px 16px">Investors +</a>
 </div>
+<a class="nav-cta" href="/investors/" style="color: #0E0D0B; background: #E8B230; padding: 10px 16px">Investors +</a>
 </nav>
 </header>
 
@@ -57,16 +68,16 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 <video src="/media/hero-loop.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,11,0.55) 0%, rgba(14,13,11,0.25) 35%, rgba(14,13,11,0.9) 100%)"></div>
 <div style="position: relative; z-index: 2; width: 100%; padding: 0 40px 56px; box-sizing: border-box">
-<h1 style="margin: 0; max-width: 1300px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(60px, 10vw, 168px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">Longer, healthier lives. <span style="color: #E8B230">For everyone.</span></h1>
+<h1 style="margin: 0; max-width: 1300px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(48px, 10vw, 168px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">Longer, healthier lives. <span style="color: #E8B230">For everyone.</span></h1>
 <p style="margin: 32px 0 0; max-width: 640px; font-size: 19px; line-height: 1.5; color: #E2DDD2">Your body already makes molecules that fight the inflammation of ageing. We turn them into medicines and daily health products that are safe to take for life.</p>
 </div>
 </section>
 
 <section id="problem" style="background: #F3EFE6; color: #141310">
-<div style="padding: 140px 40px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 64px">
+<div style="padding: 140px 40px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 64px">
 <div>
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A5A00">[ Inflammaging ]</p>
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(48px, 6vw, 96px); line-height: 0.92; text-transform: uppercase">Inflammation ages you.</h2>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(34px, 6vw, 96px); line-height: 0.92; text-transform: uppercase">Inflammation ages you.</h2>
 </div>
 <div style="align-self: end; font-size: 20px; line-height: 1.55; color: #3A362F">
 <p style="margin: 0 0 22px">Low-grade inflammation builds quietly over decades. It sits underneath heart disease, diabetes, obesity, joint and skin decline, and much of what we think of as getting old.</p>
@@ -75,7 +86,7 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 </div>
 <div style="border-top: 1px solid #CFC8B8">
 <div style="padding: 72px 40px; border-bottom: 1px solid #CFC8B8; display: flex; flex-direction: column; align-items: center; text-align: center"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(120px, 14vw, 200px); line-height: 0.85">50%</div><p style="margin: 22px 0 0; max-width: 520px; font-size: 20px; line-height: 1.45; color: #2A2722">of all deaths worldwide are linked to diseases driven by chronic inflammation.</p><p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #5E594F">Furman et al., Nature Medicine, 2019</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr))">
 <div style="padding: 64px 40px; border-right: 1px solid #CFC8B8; display: flex; flex-direction: column; align-items: center; text-align: center"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 120px; line-height: 0.85">90%</div><p style="margin: 22px 0 0; max-width: 440px; font-size: 18px; line-height: 1.45; color: #2A2722">of the $4.9 trillion the US spends on health care each year goes to people with chronic and mental health conditions.</p><p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #5E594F">US Centers for Disease Control and Prevention</p></div>
 <div style="padding: 64px 40px; display: flex; flex-direction: column; align-items: center; text-align: center"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 120px; line-height: 0.85">$38T</div><p style="margin: 22px 0 0; max-width: 440px; font-size: 18px; line-height: 1.45; color: #2A2722">is the estimated value of slowing ageing enough to add one year to life expectancy, in the US alone.</p><p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #5E594F">Scott, Ellison &amp; Sinclair, Nature Aging, 2021</p></div>
 </div>
@@ -84,21 +95,21 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 
 <section id="mission" style="padding: 140px 40px; box-sizing: border-box">
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #E8B230">[ Our mission ]</p>
-<h2 style="margin: 0; max-width: 1300px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(56px, 8.4vw, 140px); line-height: 0.88; text-transform: uppercase">Make healthy ageing accessible to <span style="color: #E8B230">everyone.</span></h2>
-<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; border-top: 1px solid #2A2722; padding-top: 40px">
+<h2 style="margin: 0; max-width: 1300px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 8.4vw, 140px); line-height: 0.88; text-transform: uppercase">Make healthy ageing accessible to <span style="color: #E8B230">everyone.</span></h2>
+<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 56px; border-top: 1px solid #2A2722; padding-top: 40px">
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #CFC9BC">Today, the cost of longevity treatments puts them beyond the reach of most people. We are developing therapies from molecules the body already makes, with affordability and broad access as goals from the start.</p>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #F3EFE6">For one person, another healthy year might mean living on their own terms a little longer, finishing the work they care about, playing with their grandchildren, or still showing up on the court every week. Its value is deeply personal, and it should not depend on what someone can afford.</p>
 </div>
 <p style="margin: 88px 0 0; max-width: 1100px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; text-transform: uppercase">Across society, more years in good health are worth <span style="color: #E8B230">trillions of dollars.</span></p>
 </section>
 
-<section id="science" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr))">
+<section id="science" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr))">
 <div style="position: relative; min-height: 640px; background: #1A0E0E">
 <img src="/media/approach.jpg" alt="Illustration of crystals and tangled molecular strands in gold, red and green" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 </div>
 <div style="padding: 120px 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #E8B230">[ Our approach ]</p>
-<h2 style="margin: 0 0 32px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 80px); line-height: 0.92; text-transform: uppercase">Nature solved protection. We are solving delivery.</h2>
+<h2 style="margin: 0 0 32px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(34px, 5vw, 80px); line-height: 0.92; text-transform: uppercase">Nature solved protection. We are solving delivery.</h2>
 <p style="margin: 0 0 20px; font-size: 19px; color: #CFC9BC">Every day, as old red blood cells are broken down, the body makes two pigments: biliverdin, which is green, and bilirubin, which is yellow. For a century medicine wrote them off as waste, or read them only as a warning sign of liver trouble. We now know they are among the body's strongest defences against inflammation and oxidative damage.</p>
 <p style="margin: 0 0 20px; font-size: 19px; color: #CFC9BC">The catch is getting more of them to where they are needed. Taken as they are, these molecules break down before they can do their work, and producing them in pure form is costly. That has kept them out of reach as medicines.</p>
 <p style="margin: 0; font-size: 19px; color: #F3EFE6">Yellow Pigment Therapeutics is solving that delivery problem: a form the body can take up from a simple pill, built for daily use over decades, and affordable enough to reach everyone.</p>
@@ -112,19 +123,19 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 <p style="margin: 32px 0 0; max-width: 720px; font-size: 20px; line-height: 1.5">About one person in ten is born with more of the molecule we build on. Decades of studies, across hundreds of thousands of people, keep finding the same thing: they perform at a higher level, get less disease, and live longer.</p>
 <div style="margin-top: 64px; border-top: 1px solid rgba(20,19,16,0.35)">
 <div class="ev-box" style="padding: 56px 40px; border-bottom: 1px solid rgba(20,19,16,0.25); display: flex; flex-direction: column; align-items: center; text-align: center"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(110px, 12vw, 170px); line-height: 0.85">2.3×</div><p style="margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Elite performance</p><p style="margin: 18px 0 0; max-width: 560px; font-size: 18px; line-height: 1.45">Elite athletes are more than twice as likely to carry the trait for higher levels: 22% of them, against 9.6% of the general population.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.1186/s40798-022-00463-6" style="color: inherit; text-decoration: underline">Woronyczová et al., Sports Medicine – Open 2022</a></p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
-<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 84px; line-height: 0.88">−26%</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Death from any cause</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower death rate in men with mid-range levels than in men with the lowest, across half a million UK adults. Each small step up in levels went with 3% fewer deaths, 6% less COPD and 8% less lung cancer.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.1001/jama.2011.124" style="color: inherit; text-decoration: underline">Horsfall et al., JAMA 2011</a></p></div>
-<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 84px; line-height: 0.88">−64%</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Heart disease</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower risk of cardiovascular disease in people born with the trait, followed for 24 years in the Framingham Heart Study. The pattern holds across 12 further studies and more than 9,000 cases.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://pubmed.ncbi.nlm.nih.gov/17000907/" style="color: inherit; text-decoration: underline">Lin et al., Circulation 2006</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25593130/" style="color: inherit; text-decoration: underline">Kunutsor et al., ATVB 2015</a></p></div>
-<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 84px; line-height: 0.88">−2.0</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">BMI points</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower body mass index on average in people with mildly raised levels than in people with low levels, in the UK Biobank.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.1186/s12933-022-01484-x" style="color: inherit; text-decoration: underline">Seyed Khoei et al., Cardiovasc Diabetol 2022</a></p></div>
-<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 84px; line-height: 0.88">−38%</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Inflammation</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower CRP, the standard blood marker of inflammation, in people with the trait than in matched controls, along with 37% higher antioxidant capacity.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.3390/antiox10091474" style="color: inherit; text-decoration: underline">Wagner et al., Antioxidants 2021</a></p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr))">
+<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: min(84px, 22vw); line-height: 0.88">−26%</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Death from any cause</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower death rate in men with mid-range levels than in men with the lowest, across half a million UK adults. Each small step up in levels went with 3% fewer deaths, 6% less COPD and 8% less lung cancer.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.1001/jama.2011.124" style="color: inherit; text-decoration: underline">Horsfall et al., JAMA 2011</a></p></div>
+<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: min(84px, 22vw); line-height: 0.88">−64%</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Heart disease</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower risk of cardiovascular disease in people born with the trait, followed for 24 years in the Framingham Heart Study. The pattern holds across 12 further studies and more than 9,000 cases.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://pubmed.ncbi.nlm.nih.gov/17000907/" style="color: inherit; text-decoration: underline">Lin et al., Circulation 2006</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25593130/" style="color: inherit; text-decoration: underline">Kunutsor et al., ATVB 2015</a></p></div>
+<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: min(84px, 22vw); line-height: 0.88">−2.0</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">BMI points</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower body mass index on average in people with mildly raised levels than in people with low levels, in the UK Biobank.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.1186/s12933-022-01484-x" style="color: inherit; text-decoration: underline">Seyed Khoei et al., Cardiovasc Diabetol 2022</a></p></div>
+<div class="ev-box" style="padding: 48px 32px; display: flex; flex-direction: column"><div style="font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: min(84px, 22vw); line-height: 0.88">−38%</div><p style="margin: 14px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Inflammation</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45">Lower CRP, the standard blood marker of inflammation, in people with the trait than in matched controls, along with 37% higher antioxidant capacity.</p><p style="margin: 18px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7"><a href="https://doi.org/10.3390/antiox10091474" style="color: inherit; text-decoration: underline">Wagner et al., Antioxidants 2021</a></p></div>
 </div>
 </div>
 </section>
 
-<section style="padding: 140px 40px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 64px">
+<section style="padding: 140px 40px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 64px">
 <div>
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #E8B230">[ Five core goals ]</p>
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 80px); line-height: 0.92; text-transform: uppercase">Medicines you take for decades have to be built differently.</h2>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(40px, 5vw, 80px); line-height: 0.92; text-transform: uppercase">Medicines you take for decades have to be built differently.</h2>
 </div>
 <div style="border-top: 1px solid #2A2722">
 <div style="display: flex; gap: 28px; padding: 26px 0; border-bottom: 1px solid #2A2722"><span style="font-family: Inter, system-ui, sans-serif; color: #E8B230; font-size: 14px; padding-top: 8px">01</span><div><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 28px; text-transform: uppercase">Safety first</h3><p style="margin: 0; color: #A39E92">Designed from day one for long-term use, not short courses.</p></div></div>
@@ -138,12 +149,12 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 <section id="platform" style="background: #F3EFE6; color: #141310">
 <div style="padding: 140px 40px 0; box-sizing: border-box">
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A5A00">[ The platform ]</p>
-<h2 style="margin: 0; max-width: 1200px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(56px, 8vw, 132px); line-height: 0.88; text-transform: uppercase">A computation-first longevity company.</h2>
+<h2 style="margin: 0; max-width: 1200px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(36px, 8vw, 132px); line-height: 0.88; text-transform: uppercase">A computation-first longevity company.</h2>
 <p style="margin: 36px 0 0; max-width: 720px; font-size: 20px; color: #3A362F">We design on screen before we make anything in a lab. Our starting point is a protective chemistry the body already uses; our product is one proprietary line of new compounds built on it, engineered to be safe enough to take for life and aimed at several diseases of inflammation and metabolism.</p>
 </div>
 <div style="margin-top: 80px; border-top: 1px solid #CFC8B8">
 <div style="padding: 64px 40px; border-bottom: 1px solid #CFC8B8; display: flex; flex-direction: column; align-items: center; text-align: center"><p style="margin: 0 0 24px; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.08em; color: #8A5A00">01</p><h3 style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(48px, 5.5vw, 80px); line-height: 0.92; text-transform: uppercase">In silico first</h3><p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.5; color: #4A463E">Every candidate is designed, scored and ranked on a computer before it exists. A small team can search thousands of variations where a lab could make a handful.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr))">
 <div style="padding: 56px 40px; border-right: 1px solid #CFC8B8; display: flex; flex-direction: column; align-items: center; text-align: center"><p style="margin: 0 0 24px; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.08em; color: #8A5A00">02</p><h3 style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 48px; line-height: 0.95; text-transform: uppercase">One proprietary line</h3><p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: #4A463E">A focused family of patented compounds, each tuned for where in the body it should act and how long it should last.</p></div>
 <div style="padding: 56px 40px; display: flex; flex-direction: column; align-items: center; text-align: center"><p style="margin: 0 0 24px; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.08em; color: #8A5A00">03</p><h3 style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 48px; line-height: 0.95; text-transform: uppercase">Many indications</h3><p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: #4A463E">One platform, pointed at the gut, at metabolism, at the skin, and at the chronic inflammation beneath ageing.</p></div>
 </div>
@@ -154,7 +165,7 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #E8B230">[ Where we focus ]</p>
 <h2 style="margin: 0 0 24px; max-width: 1100px; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 80px); line-height: 0.92; text-transform: uppercase">One chemistry. Several diseases.</h2>
 <p style="margin: 0 0 56px; max-width: 680px; font-size: 19px; color: #CFC9BC">We start where the need is clearest and the path to patients is shortest. Each result opens the next door.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
 <div class="focus-box" style="border: 1px solid #2A2722; padding: 28px; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; line-height: 1; letter-spacing: 0.08em; color: #A39E92">01</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 62%; font-weight: 800; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.0; letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: break-word">Inflammatory bowel disease</h3></div>
 <div class="focus-box" style="border: 1px solid #2A2722; padding: 28px; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; line-height: 1; letter-spacing: 0.08em; color: #A39E92">02</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 62%; font-weight: 800; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.0; letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: break-word">Metabolic health</h3></div>
 <div class="focus-box" style="border: 1px solid #2A2722; padding: 28px; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; line-height: 1; letter-spacing: 0.08em; color: #A39E92">03</span><h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 62%; font-weight: 800; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.0; letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: break-word">Lifelong protection</h3></div>
@@ -169,7 +180,7 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 <section id="investors" style="background: #E8B230; color: #141310">
 <div style="padding: 140px 40px 120px; box-sizing: border-box">
 <p style="margin: 0 0 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">[ Join us ]</p>
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(60px, 10vw, 168px); line-height: 0.86; text-transform: uppercase">Extra healthy years, taken with breakfast.</h2>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 10vw, 168px); line-height: 0.86; text-transform: uppercase">Extra healthy years, taken with breakfast.</h2>
 <div style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 16px">
 <a href="mailto:luka@ypt.bio?subject=Yellow%20Pigment%20Therapeutics" style="color: #F3EFE6; background: #141310; padding: 18px 28px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Get in touch +</a>
 <a href="/investors/" style="color: #141310; border: 1px solid #141310; padding: 17px 27px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Investor access +</a>
@@ -178,15 +189,15 @@ a{color:#E8B230;text-decoration:none}a:hover{color:#F5CE6A}
 </section>
 
 <footer style="padding: 72px 40px 40px; box-sizing: border-box">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; padding-bottom: 64px; border-bottom: 1px solid #2A2722">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px; padding-bottom: 64px; border-bottom: 1px solid #2A2722">
 <div>
 <p style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 28px; text-transform: uppercase">Stay close to the science</p>
 <p style="margin: 0; color: #A39E92">Occasional updates on what we are building. No spam.</p>
 </div>
 <form id="nl-form" method="POST" action="/api/subscribe" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <label for="nl-email" style="font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A39E92">Email</label>
-<input id="nl-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" style="height: 52px; padding: 0 16px; background: transparent; border: 1px solid #4A463E; color: #F3EFE6; font-size: 16px; font-family: Inter, sans-serif">
+<input id="nl-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" style="height: 52px; padding: 0 16px; width: 100%; min-width: 0; box-sizing: border-box; background: transparent; border: 1px solid #4A463E; color: #F3EFE6; font-size: 16px; font-family: Inter, sans-serif">
 </div>
 <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">
 <label for="nl-company">Company</label>
