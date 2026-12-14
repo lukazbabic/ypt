@@ -2420,6 +2420,32 @@ nav { flex: 1; position: relative; }
 .aps-box,.benefit-card,.bili-range-card,.comp-col,.consumer-market-strip,.evidence-tile,.gilbert-badge,.market-block,.market-callout,.milestone-note,.moa-cell,.moa-tag,.nav-btn,.pillar,.platform-col,.problem-col,.problem-tag,.prodrug-box,.raise-box,.tag-pill,.takeaway-strip,.team-card,.three-part-block,.timeline-gate,.tranche-row,.value-table,.menu-toggle{border-radius:0!important}
 .nav-btn{border:1px solid #2A2722}
 .nav-btn:hover{background:var(--gold);color:#0E0D0B;border-color:var(--gold)}
+/* Slide content must keep its natural height. As flex children of the column
+   .slide-inner, blocks were shrinking below their content and clipping, which
+   hid the lower rows of the value table on slide 13. Let them keep their size
+   and let .slide-inner scroll instead. */
+.slide-inner > *{flex-shrink:0}
+.value-table{overflow-x:auto;overflow-y:visible}
+.value-row{min-width:680px}
+/* Cover artwork, replacing the old geometric pathway drawing */
+/* .slide is already position:absolute, so do not override its position here */
+#s1{overflow:hidden}
+.cover-art{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url('/images/cover-art.jpg');
+  background-size:cover;background-position:66% 40%}
+.cover-art::after{content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(14,13,11,0) 55%, rgba(14,13,11,.85) 100%),
+    linear-gradient(100deg,
+      rgba(14,13,11,.98) 0%,
+      rgba(14,13,11,.95) 40%,
+      rgba(14,13,11,.80) 64%,
+      rgba(14,13,11,.62) 100%)}
+#s1 .slide-inner,#s1 .slide-bottom{position:relative;z-index:1}
+@media (max-width:900px){
+  .cover-art::after{background:linear-gradient(180deg,
+    rgba(14,13,11,.82) 0%, rgba(14,13,11,.95) 55%, rgba(14,13,11,.98) 100%)}
+}
 </style>
 </head>
 <body>
@@ -2520,21 +2546,8 @@ nav { flex: 1; position: relative; }
     <!-- ── SLIDE 1: COVER ────────────────────────────────────── -->
     <section class="slide dark active" id="s1">
 
-      <!-- Decorative background pathway -->
-      <svg class="cover-pathway" width="320" height="300" viewBox="0 0 320 300" fill="none">
-        <!-- Heme hex -->
-        <polygon points="50,40 80,23 110,40 110,74 80,91 50,74" fill="none" stroke="#C49B1E" stroke-width="1.5"/>
-        <!-- BV diamond -->
-        <rect x="140" y="20" width="60" height="60" rx="3" transform="rotate(45 170 50)" fill="none" stroke="#2D6A4F" stroke-width="1.5"/>
-        <!-- BR diamond -->
-        <rect x="220" y="20" width="60" height="60" rx="3" transform="rotate(45 250 50)" fill="none" stroke="#C49B1E" stroke-width="1.5"/>
-        <!-- Exit circle -->
-        <circle cx="300" cy="50" r="28" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <!-- Arrows -->
-        <line x1="115" y1="50" x2="138" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-        <line x1="200" y1="50" x2="218" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-        <line x1="279" y1="50" x2="270" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-      </svg>
+      <!-- Cover artwork -->
+      <div class="cover-art" aria-hidden="true"></div>
 
       <div class="slide-inner">
         <div class="cover-logo">
@@ -3459,7 +3472,7 @@ nav { flex: 1; position: relative; }
     <section class="slide" id="s16">
       <div class="slide-inner">
         <span class="section-label">Team &amp; The Ask</span>
-        <h1 class="slide-title">Experienced founders raising pre-seed capital<br><span style="display:block">to reach a <em>major inflection point.</em></span></h1>
+        <h1 class="slide-title"><span style="display:block">Experienced founders</span><span style="display:block">raising pre-seed capital</span><span style="display:block">to reach a <em>major inflection point.</em></span></h1>
 
         <div class="team-layout">
           <div class="team-left">
