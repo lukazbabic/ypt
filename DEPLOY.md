@@ -7,40 +7,12 @@ public/index.html              the public website
 public/media/                  hero video and the two illustrations
 public/investors/index.html    the investor deck (16 slides)
 public/images/                 portraits, logo, og-card
-functions/investors/           the access gate (runs on Cloudflare, not in the browser)
+functions/api/subscribe.js     the sign-up form handler
 ```
 
-The homepage is public. Everything under `/investors/` is served only after a
-valid access code has been entered. The gate runs as a Cloudflare Pages
-Function, so an unauthenticated request never receives the deck HTML. There is
-no code or password anywhere in the files that get sent to a browser.
-
-## One-time setup: the two secrets
-
-The gate needs two environment variables. Set them in the Cloudflare dashboard
-under **Workers & Pages > ypt > Settings > Environment variables**, as
-**encrypted** values, for both Production and Preview:
-
-| Name               | Value                                                |
-|--------------------|------------------------------------------------------|
-| `DECK_ACCESS_CODE` | the code you give investors                           |
-| `DECK_SECRET`      | a long random string, used to sign the session cookie |
-
-Generate a good secret:
-
-```
-openssl rand -hex 32
-```
-
-Or set them from the command line:
-
-```
-npx wrangler pages secret put DECK_ACCESS_CODE --project-name=ypt
-npx wrangler pages secret put DECK_SECRET      --project-name=ypt
-```
-
-If either variable is missing the gate denies everyone and returns a plain
-"not available" page. It never falls open.
+The homepage is public. Everything under `/investors/` sits behind Cloudflare
+Access, which is configured in the Zero Trust dashboard rather than in this
+repository. See "Investor access" below.
 
 ## Deploying
 
@@ -58,9 +30,11 @@ git push
 ## Testing locally
 
 ```
-npx wrangler pages dev public \
-  --binding DECK_ACCESS_CODE=test-code DECK_SECRET=test-secret
+npx wrangler pages dev public
 ```
+
+Cloudflare Access does not run locally, so `/investors/` is open when you serve
+the site this way. That is expected.
 
 Then open http://localhost:8788 and http://localhost:8788/investors/.
 
@@ -68,75 +42,66 @@ If workerd fails to start with an SQLite I/O error, the project folder is on a
 synced or network drive. Copy it to a local path, or add
 `--persist-to /tmp/ypt-state`.
 
-## How the gate works
-
-1. A request to `/investors/*` with no valid cookie gets the access-code page,
-   HTTP 401. The deck is never fetched.
-2. Submitting the correct code sets `ypt_deck`, an HttpOnly, Secure,
-   SameSite=Lax cookie holding an expiry plus an HMAC-SHA256 signature of that
-   expiry. The code itself is never stored in the cookie.
-3. Later requests are allowed only if the signature verifies and the expiry is
-   in the future. A changed expiry or signature fails.
-4. Sessions last 12 hours. `/investors/?signout=1` clears the cookie, and the
-   deck sidebar has a "Sign out" link.
-5. Deck responses carry `Cache-Control: no-store, private` and
-   `X-Robots-Tag: noindex, nofollow`.
-
-To change the session length, edit `SESSION_HOURS` in
-`functions/investors/_middleware.js`.
-
-## Rotating the code
-
-Change `DECK_ACCESS_CODE` in Cloudflare. Changing `DECK_SECRET` as well signs
-out everyone who is currently in, immediately.
-
-## Worth knowing
-
-- One shared code means you cannot tell which investor opened the deck, and
-  anyone who has the code can pass it on. If you want per-investor access and
-  a record of who opened what, Cloudflare Access (Zero Trust) sends each person
-  a one-time PIN by email and logs every entry. It needs no code in the repo and
-  can sit in front of the same path.
-- The gate stops the deck being served. It cannot stop someone who is already
-  inside from taking screenshots or saving the page.
-- Add rate limiting in the Cloudflare dashboard (Security > WAF > Rate limiting)
-  on `/investors/` if you want guessing attempts throttled at the edge. The
-  function already delays each failed attempt.
 
 ---
 
-# Investor access: letting people request it
+# Investor access
 
-Cloudflare Access can ask you to approve someone before they get in, and it
-emails you the request. No code involved, it is a setting on the policy.
+Everything under `/investors/` is protected by **Cloudflare Access**, configured
+in the Zero Trust dashboard. There is no password or access code anywhere in
+this repository, and no gate code in the site itself.
 
-In **Cloudflare One > Access controls > Applications**, open the investor deck
-application, open its **Allow** policy, and under **Additional settings**:
+A visitor opening `/investors/` is intercepted by Cloudflare before any file is
+served. They enter their email address, Cloudflare emails them a one-time PIN,
+and the policy decides whether that address is allowed in. The PIN expires ten
+minutes after it is requested.
 
-1. Turn on **Purpose justification**. The visitor is asked why they want access.
-2. Turn on **Temporary authentication**.
-3. Under **Email addresses of the approvers**, enter `luka@ypt.bio`.
-4. Save.
+## Where it is configured
 
-Anyone matched by that policy now has to ask. You get an email with who they
-are, what they wrote, and their location, and you approve or deny from the
-message. Approvals are temporary, up to 24 hours, and the person has to ask
-again next time.
+**Cloudflare One > Access controls > Applications > YPT investor deck.**
 
-## Two tiers is usually what you want
+The application is set to domain `yellowpigment.com`, path `investors`, with
+One-time PIN as the only login method.
 
-Run two Allow policies on the same application:
+## The two policies
 
-| Policy        | Who it matches                     | Settings                                  |
-|---------------|------------------------------------|-------------------------------------------|
-| Known investors | Include > Emails: the people you have already said yes to | nothing extra, they walk straight in |
-| Everyone else | Include > Everyone                  | Purpose justification + Temporary authentication, approver `luka@ypt.bio` |
+Order matters. The first policy that matches a person is the one that applies,
+so the known list has to sit above the open one.
 
-Order matters. Put the known-investor policy first, so those people are never
-asked to justify themselves. Move someone from the second tier to the first by
-adding their address to the first policy.
+| # | Policy            | Include         | Extra settings                                                        |
+|---|-------------------|-----------------|-----------------------------------------------------------------------|
+| 1 | Known investors   | Emails: the list | none. They enter an email, take the PIN, and they are in             |
+| 2 | Request access    | Everyone        | Purpose justification On, Temporary authentication On, approver `luka@ypt.bio` |
 
-Every request and decision is recorded under **Logs > Access**.
+Anyone not on the list lands in policy 2, writes a reason, and waits. You get an
+email with their address, their reason and their location, and approve or deny
+from it. Approvals last up to 24 hours and have to be requested again next time.
+
+To give someone permanent access, add their address to policy 1.
+
+Every request, approval and denial is recorded under **Logs > Access**.
+
+## Signing out
+
+The deck sidebar links to `/cdn-cgi/access/logout`, which ends the Cloudflare
+Access session.
+
+## Checking it
+
+In a private window:
+
+- `yellowpigment.com` loads with no prompt
+- `yellowpigment.com/investors` asks for an email
+- `yellowpigment.com/investors/index.html` also asks for an email
+
+That third one matters. It catches a path rule that is too narrow and would
+otherwise leave the deck reachable by its direct filename.
+
+## If you ever need to turn Access off
+
+Disabling the application in Zero Trust leaves `/investors/` open to anyone,
+immediately. There is no second lock behind it. Remove the deck files or put a
+policy back before disabling the application.
 
 ---
 

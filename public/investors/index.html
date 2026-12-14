@@ -2424,7 +2424,7 @@ nav { flex: 1; position: relative; }
 </head>
 <body>
 
-<!-- Access is enforced server-side by functions/investors/_middleware.js -->
+<!-- Access is enforced by Cloudflare Access (Zero Trust) in front of this path -->
 
 <!-- ── MOBILE TOP BAR (hidden on desktop) ────────────────────── -->
 <header class="mobile-topbar">
@@ -2510,7 +2510,7 @@ nav { flex: 1; position: relative; }
     </nav>
 
     <div class="slide-counter">Slide <span id="counter-current">1</span> / 16</div>
-    <a href="/investors/?signout=1" class="nav-item" style="margin-bottom:10px;display:block">Sign out</a>
+    <a href="/cdn-cgi/access/logout" class="nav-item" style="margin-bottom:10px;display:block">Sign out</a>
     <div class="sidebar-footer">Confidential · 2026</div>
   </aside>
 
@@ -3663,7 +3663,7 @@ navItems.forEach(item => {
 // Initialize
 goTo(1);
 
-// Access is enforced server-side by functions/investors/_middleware.js.
+// Access is enforced by Cloudflare Access in front of this path.
 // No code or password check lives in this file.
 
 // ── HAMBURGER MENU ─────────────────────────────────────────────
