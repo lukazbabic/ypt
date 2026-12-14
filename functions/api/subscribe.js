@@ -41,7 +41,13 @@ export async function onRequestPost(context) {
 
   if (!to || !from || !key) {
     console.error("subscribe: missing RESEND_API_KEY, NOTIFY_TO or NOTIFY_FROM");
-    return json({ ok: false, error: "Sign-up is not available right now." }, 503);
+    return json(
+      {
+        ok: false,
+        error: "Sign-up is not connected yet. Please email luka@ypt.bio and we will add you.",
+      },
+      503
+    );
   }
 
   const cf = request.cf || {};
@@ -69,7 +75,13 @@ export async function onRequestPost(context) {
 
   if (!res.ok) {
     console.error("subscribe: resend returned", res.status, await res.text());
-    return json({ ok: false, error: "Something went wrong. Please try again." }, 502);
+    return json(
+      {
+        ok: false,
+        error: "That did not go through. Please email luka@ypt.bio instead.",
+      },
+      502
+    );
   }
 
   return json({ ok: true });
