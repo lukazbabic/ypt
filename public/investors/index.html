@@ -2446,6 +2446,12 @@ nav { flex: 1; position: relative; }
   .cover-art::after{background:linear-gradient(180deg,
     rgba(14,13,11,.82) 0%, rgba(14,13,11,.95) 55%, rgba(14,13,11,.98) 100%)}
 }
+/* Cover headline on phones: break after "healthier" so "Longer," is not
+   orphaned on a line of its own. Matches how it reads on desktop. */
+@media (max-width:479px){
+  .cover-title{font-size:clamp(28px,9vw,44px)}
+  .cover-title .ct-a{display:block}
+}
 </style>
 </head>
 <body>
@@ -2574,7 +2580,7 @@ nav { flex: 1; position: relative; }
         </div>
 
         <div class="cover-tag">Pre-Seed Round · Confidential · 2026</div>
-        <div class="cover-title">Longer, healthier lives.<br><span style="display:block">For everyone.</span></div>
+        <div class="cover-title"><span class="ct-a">Longer, healthier</span> lives.<br><span style="display:block">For everyone.</span></div>
         <div class="cover-divider"></div>
         <div class="cover-sub">Turning a protective human molecule into medicine. Therapeutics for inflammatory and metabolic disease, built on the natural protective biology of bilirubin and biliverdin.</div>
         <div class="cover-support">A computation-first longevity company · Biliverdin-ester prodrug platform · Oral, chronic, daily</div>
